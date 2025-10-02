@@ -7,6 +7,7 @@ import (
 	"github.com/mvial/dvhpro-backend/internal/adapters/database/supabase"
 	"github.com/mvial/dvhpro-backend/internal/adapters/http/handlers"
 	"github.com/mvial/dvhpro-backend/internal/adapters/http/middleware"
+	"github.com/mvial/dvhpro-backend/internal/application/services"
 )
 
 type Server struct {
@@ -39,9 +40,30 @@ func (s *Server) setupRoutes() {
 	healthHandler := handlers.NewHealthHandler(s.db)
 	s.router.Get("/health", healthHandler.Check)
 
-	// API v1 routes (implementar en Fase 2)
+	// Inicializar repositories
+	precioRepo := supabase.NewSupabasePrecioRepository(s.db.Pool)
+	clienteRepo := supabase.NewSupabaseClienteRepository(s.db.Pool)
+	cotizacionRepo := supabase.NewSupabaseCotizacionRepository(s.db.Pool)
+
+	// Inicializar services
+	precioService := services.NewPrecioService(precioRepo)
+	cotizacionService := services.NewCotizacionService(cotizacionRepo, precioRepo, clienteRepo)
+
+	// Inicializar handlers
+	precioHandler := handlers.NewPrecioHandler(precioService)
+	cotizacionHandler := handlers.NewCotizacionHandler(cotizacionService)
+
+	// API v1 routes
 	s.router.Route("/api/v1", func(r chi.Router) {
-		// Aquí irán las rutas de la API
+		// Rutas de precios
+		r.Get("/precios/vidrios", precioHandler.GetVidrios)
+		r.Get("/precios/separadores", precioHandler.GetSeparadores)
+		r.Get("/precios/pulidos", precioHandler.GetPulidos)
+		r.Get("/precios/sellos", precioHandler.GetSellos)
+
+		// Rutas de cotizaciones
+		r.Post("/cotizaciones", cotizacionHandler.Create)
+		r.Get("/cotizaciones/{id}", cotizacionHandler.GetByID)
 	})
 }
 
