@@ -5,6 +5,7 @@ import (
 	"fmt"
 
 	"github.com/google/uuid"
+	"github.com/mvial/dvhpro-backend/internal/adapters/logger"
 	"github.com/mvial/dvhpro-backend/internal/application/dto"
 	"github.com/mvial/dvhpro-backend/internal/domain/entities"
 	domainServices "github.com/mvial/dvhpro-backend/internal/domain/services"
@@ -32,9 +33,16 @@ func NewCotizacionService(
 }
 
 func (s *CotizacionService) CrearCotizacion(ctx context.Context, req dto.CreateCotizacionRequest) (*dto.CotizacionResponse, error) {
+	logger.Info().
+		Str("cliente_id", req.ClienteID.String()).
+		Int("ancho_mm", req.AnchoMM).
+		Int("alto_mm", req.AltoMM).
+		Msg("Creando nueva cotización")
+
 	// 1. Validar que cliente existe
 	cliente, err := s.clienteRepo.GetByID(ctx, req.ClienteID)
 	if err != nil {
+		logger.Error().Err(err).Str("cliente_id", req.ClienteID.String()).Msg("Cliente no encontrado")
 		return nil, fmt.Errorf("cliente no encontrado: %w", err)
 	}
 
@@ -95,16 +103,26 @@ func (s *CotizacionService) CrearCotizacion(ctx context.Context, req dto.CreateC
 
 	// 6. Persistir
 	if err := s.cotizacionRepo.Create(ctx, cotizacion); err != nil {
+		logger.Error().Err(err).Str("cotizacion_id", cotizacion.ID.String()).Msg("Error guardando cotización en BD")
 		return nil, fmt.Errorf("error guardando cotización: %w", err)
 	}
+
+	logger.Info().
+		Str("cotizacion_id", cotizacion.ID.String()).
+		Str("numero_cotizacion", cotizacion.NumeroCotizacion).
+		Str("total", cotizacion.ResumenCostos.Total.String()).
+		Msg("Cotización creada exitosamente")
 
 	// 7. Retornar DTO
 	return s.toDTO(cotizacion, cliente), nil
 }
 
 func (s *CotizacionService) ObtenerCotizacion(ctx context.Context, id uuid.UUID) (*dto.CotizacionResponse, error) {
+	logger.Debug().Str("cotizacion_id", id.String()).Msg("Obteniendo cotización por ID")
+
 	cotizacion, err := s.cotizacionRepo.GetByID(ctx, id)
 	if err != nil {
+		logger.Error().Err(err).Str("cotizacion_id", id.String()).Msg("Cotización no encontrada")
 		return nil, fmt.Errorf("cotización no encontrada: %w", err)
 	}
 
@@ -117,8 +135,14 @@ func (s *CotizacionService) ObtenerCotizacion(ctx context.Context, id uuid.UUID)
 }
 
 func (s *CotizacionService) ListarCotizaciones(ctx context.Context, filters repositories.CotizacionFilters) ([]*dto.CotizacionResponse, int, error) {
+	logger.Debug().
+		Int("limit", filters.Limit).
+		Int("offset", filters.Offset).
+		Msg("Listando cotizaciones")
+
 	cotizaciones, total, err := s.cotizacionRepo.List(ctx, filters)
 	if err != nil {
+		logger.Error().Err(err).Msg("Error listando cotizaciones")
 		return nil, 0, fmt.Errorf("error listando cotizaciones: %w", err)
 	}
 
@@ -131,6 +155,8 @@ func (s *CotizacionService) ListarCotizaciones(ctx context.Context, filters repo
 		}
 		result = append(result, s.toDTO(cot, cliente))
 	}
+
+	logger.Info().Int("total", total).Int("returned", len(result)).Msg("Cotizaciones listadas exitosamente")
 
 	return result, total, nil
 }
