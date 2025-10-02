@@ -52,17 +52,17 @@ func (c *CalculadoraCostos) CalcularCotizacion(
 	materiales := valueobjects.Materiales{
 		Vidrio1: valueobjects.MaterialSeleccionado{
 			ID:          vidrio1.ID,
-			Descripcion: fmt.Sprintf("%s %.1fmm", vidrio1.TipoVidrio, vidrio1.GrosorMM),
+			Descripcion: fmt.Sprintf("%s %smm", vidrio1.TipoVidrio, vidrio1.GrosorMM.String()),
 			Precio:      vidrio1.PrecioM2,
 		},
 		Vidrio2: valueobjects.MaterialSeleccionado{
 			ID:          vidrio2.ID,
-			Descripcion: fmt.Sprintf("%s %.1fmm", vidrio2.TipoVidrio, vidrio2.GrosorMM),
+			Descripcion: fmt.Sprintf("%s %smm", vidrio2.TipoVidrio, vidrio2.GrosorMM.String()),
 			Precio:      vidrio2.PrecioM2,
 		},
 		Separador: valueobjects.MaterialSeleccionado{
 			ID:          separador.ID,
-			Descripcion: fmt.Sprintf("Separador %.1fmm %s", separador.EspesorMM, separador.Color),
+			Descripcion: fmt.Sprintf("Separador %smm %s", separador.EspesorMM.String(), separador.Color),
 			Precio:      separador.PrecioML,
 		},
 		Pulido: valueobjects.MaterialSeleccionado{

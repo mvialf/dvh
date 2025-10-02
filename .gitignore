@@ -18,10 +18,15 @@ vendor/
 go.work
 go.work.sum
 
-# Build output
+# Build output (backend y frontend)
 /bin/
 /dist/
 /build/
+backend/bin/
+backend/api
+backend/api.exe
+frontend/dist/
+frontend/build/
 
 # IDE files
 .idea/
@@ -38,6 +43,9 @@ go.work.sum
 .env
 .env.local
 .env.*.local
+backend/.env
+frontend/.env.local
+frontend/.env.production.local
 
 # Log files
 *.log
@@ -72,3 +80,16 @@ Desktop.ini
 # Application specific
 /uploads/
 /storage/
+
+# Node.js (frontend)
+node_modules/
+frontend/node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.pnpm-store/
+
+# Frontend build artifacts
+frontend/.vite/
+frontend/.turbo/
