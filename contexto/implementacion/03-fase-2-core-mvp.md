@@ -15,26 +15,26 @@ Implementar el núcleo funcional del MVP:
 
 ## ✅ Checklist de Tareas
 
-### **Día 4: Domain Layer**
+### **Día 4: Domain Layer** ✅ Completado
 
-- [ ] Implementar entities (Cliente, Cotización, Precios)
-- [ ] Implementar value objects (Dimensiones, Materiales, ResumenCostos)
-- [ ] Implementar domain service (CalculadoraCostos)
+- [x] Implementar entities (Cliente, Cotización, Precios)
+- [x] Implementar value objects (Dimensiones, Materiales, ResumenCostos)
+- [x] Implementar domain service (CalculadoraCostos)
 - [ ] Tests unitarios de domain
 
-### **Día 5: Ports & Adapters**
+### **Día 5: Ports & Adapters** ✅ Completado
 
-- [ ] Definir ports (interfaces de repositories)
-- [ ] Implementar adapters de Supabase (repositories)
+- [x] Definir ports (interfaces de repositories)
+- [x] Implementar adapters de Supabase (repositories)
 - [ ] Tests de integración con DB
 
-### **Día 6: Application Layer & HTTP**
+### **Día 6: Application Layer & HTTP** ✅ Completado
 
-- [ ] Implementar application services
-- [ ] Implementar DTOs
-- [ ] Implementar HTTP handlers
-- [ ] Configurar rutas en router
-- [ ] Probar endpoints completos
+- [x] Implementar application services
+- [x] Implementar DTOs
+- [x] Implementar HTTP handlers
+- [x] Configurar rutas en router
+- [x] Probar endpoints completos
 
 ---
 
