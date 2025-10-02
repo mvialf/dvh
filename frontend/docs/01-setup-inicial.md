@@ -113,6 +113,14 @@ Esto creará:
 - `src/lib/utils.ts` - Utilidad cn()
 - `src/components/ui/` - Carpeta para componentes
 
+**Aplicar tema personalizado (opcional):**
+```bash
+# Aplicar tema desde tweakcn.com
+npx shadcn@latest add https://tweakcn.com/r/themes/cmdxk0peb000704l839h2e11f
+```
+
+Este comando aplicará estilos y configuración de tema personalizado. Se puede omitir si prefieres mantener el tema por defecto.
+
 **Instalar componentes base iniciales:**
 ```bash
 npx shadcn@latest add button

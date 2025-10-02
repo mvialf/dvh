@@ -4,106 +4,287 @@ Interfaz de usuario moderna para el sistema de gestión de cotizaciones DVH cons
 
 ## 🚀 Estado del Proyecto
 
-**📋 DOCUMENTACIÓN LISTA - PENDIENTE DE IMPLEMENTACIÓN**
+**✅ FASES 0, 1, 2 y 3 COMPLETADAS - FASE 4 PENDIENTE**
 
-Este directorio contiene la documentación completa para implementar el frontend. El código aún no está desarrollado.
+**Progreso general:** ~80% del MVP total
 
-## 📚 Documentación de Implementación
+### ✅ Completado
 
-Toda la documentación detallada está en la carpeta `docs/`:
+**FASE 0 - Setup Inicial (100%)**
+- ✅ Proyecto Vite + React + TypeScript creado
+- ✅ Tailwind CSS v4 + PostCSS configurado
+- ✅ shadcn/ui con tema personalizado aplicado (Montserrat, colores profesionales)
+- ✅ 14 componentes shadcn instalados (button, input, label, card, form, table, dialog, select, sonner, separator, tabs, alert, badge, progress)
+- ✅ Path alias `@/` configurado en tsconfig y vite.config
+- ✅ Dependencias principales instaladas:
+  - react-router-dom (routing)
+  - axios (HTTP client)
+  - react-hook-form + @hookform/resolvers + zod (formularios y validación)
+  - zustand (state management)
+  - date-fns (manejo de fechas)
+  - lucide-react (iconos)
+- ✅ Estructura de carpetas feature-based completa
+- ✅ Archivos base implementados:
+  - `lib/api/client.ts` - Axios con interceptors
+  - `types/index.ts` - Tipos completos (Clientes, Cotizaciones, Precios)
+  - `lib/utils/format.ts` - Utilidades de formato
+  - `lib/constants/index.ts` - Constantes globales
+  - `hooks/useDebounce.ts` - Hook de debounce
+- ✅ Variables de entorno (.env.local)
+- ✅ Build verificado exitosamente
 
-1. **[00-plan-implementacion.md](docs/00-plan-implementacion.md)** - Plan general y visión del proyecto
-2. **[01-setup-inicial.md](docs/01-setup-inicial.md)** - Instalación y configuración inicial paso a paso
-3. **[02-arquitectura.md](docs/02-arquitectura.md)** - Arquitectura y estructura de carpetas
-4. **[03-features.md](docs/03-features.md)** - Features y funcionalidades a implementar
-5. **[04-integracion-api.md](docs/04-integracion-api.md)** - Integración con el backend y manejo de datos
-6. **[05-componentes-shadcn.md](docs/05-componentes-shadcn.md)** - Componentes UI y sistema de diseño
-7. **[06-roadmap.md](docs/06-roadmap.md)** - Roadmap de implementación fase por fase
+**FASE 1 - Base de Aplicación (100%)**
+- ✅ Layout completo implementado:
+  - `components/shared/Layout.tsx` - Layout principal con Outlet
+  - `components/shared/Sidebar.tsx` - Navegación lateral con NavLink
+  - `components/shared/Header.tsx` - Header global
+- ✅ Componentes compartidos:
+  - `components/shared/LoadingSpinner.tsx`
+  - `components/shared/ErrorMessage.tsx`
+  - `components/shared/EmptyState.tsx`
+- ✅ Routing con React Router completo
+- ✅ HomePage con cards de navegación
+- ✅ NotFoundPage
 
-## 🎯 Quick Start (Una vez implementado)
+**FASE 2 - Módulo Clientes (100%)**
+- ✅ Types y Schemas Zod (`features/clientes/types/schemas.ts`)
+- ✅ API Layer (`features/clientes/api/clientes.api.ts`) con:
+  - `getAll(filters)` - Lista con búsqueda y paginación
+  - `getById(id)` - Obtener por ID
+  - `create(data)` - Crear cliente
+  - `update(id, data)` - Actualizar cliente
+- ✅ Custom Hooks:
+  - `useClientes` - Fetch lista con filtros
+  - `useCliente` - Fetch por ID
+  - `useCreateCliente` - Mutation crear
+  - `useUpdateCliente` - Mutation actualizar
+  - `useClienteSearch` - Búsqueda con debounce
+- ✅ Componentes:
+  - `ClientesList` - Tabla con búsqueda en tiempo real
+  - `ClienteForm` - Formulario React Hook Form + Zod
+  - `ClienteCard` - Card de detalle con información completa
+- ✅ Páginas:
+  - `ClientesPage` - Lista principal
+  - `ClienteFormPage` - Crear/Editar
+  - `ClienteDetailPage` - Vista detalle
+- ✅ Routing completo:
+  - `/clientes` - Lista
+  - `/clientes/nuevo` - Crear
+  - `/clientes/:id` - Detalle
+  - `/clientes/:id/editar` - Editar
+- ✅ Toaster (Sonner) integrado para notificaciones
+- ✅ Build verificado sin errores TypeScript
 
-```bash
-# Instalar dependencias
-npm install
+**FASE 3 - Módulo Cotizaciones (100%)**
+- ✅ Types y Schemas Zod (schemas por step del wizard)
+- ✅ API Layer:
+  - `cotizaciones.api.ts` - getAll, getById, create
+  - `precios.api.ts` - getVidrios, getSeparadores, getPulidos, getSellos
+- ✅ Custom Hooks:
+  - `useCotizaciones` - Fetch lista con filtros
+  - `useCotizacion` - Fetch por ID
+  - `useCreateCotizacion` - Mutation crear
+  - `usePrecios` - Fetch todos los precios en paralelo
+  - `useCotizacionFilters` - Manejo de filtros con estado
+- ✅ Wizard Multi-Paso (4 steps):
+  - `Step1Cliente` - Select de clientes + botón crear nuevo
+  - `Step2Dimensiones` - Inputs numéricos + preview visual + cálculos automáticos
+  - `Step3Materiales` - 6 selects (vidrios, separador, pulido, sellos primario/secundario)
+  - `Step4Resumen` - Vista previa completa + campo notas + creación
+- ✅ Componentes:
+  - `CotizacionWizard` - Container con progress bar y navegación
+  - `CotizacionesList` - Tabla con filtros por estado y badges
+  - `CotizacionDetail` - Vista detalle con cliente, dimensiones, materiales y costos
+  - `CostosSummary` - Resumen de costos con desglose por items
+  - `MaterialSelector` - Selector reutilizable con precios
+- ✅ Páginas:
+  - `CotizacionesPage` - Lista con filtros por estado
+  - `NuevaCotizacionPage` - Wizard de creación
+  - `CotizacionDetailPage` - Vista detalle completa
+- ✅ Routing completo:
+  - `/cotizaciones` - Lista
+  - `/cotizaciones/nueva` - Wizard
+  - `/cotizaciones/:id` - Detalle
+- ✅ Componente textarea de shadcn instalado
+- ✅ Build verificado sin errores TypeScript (21 archivos nuevos)
 
-# Configurar variables de entorno
-cp .env.example .env.local
+### 📋 Pendiente
 
-# Ejecutar en desarrollo
-npm run dev
+**FASE 4 - Módulo Precios (0%)**
+- [ ] Componentes y Página
 
-# Build para producción
-npm run build
-```
+**FASE 5 - Refinamiento (0%)**
+- [ ] UX Improvements
+- [ ] Error handling refinado
+- [ ] Testing manual completo
 
 ## 🛠️ Stack Tecnológico
 
 - **Framework:** React 18
-- **Build Tool:** Vite
+- **Build Tool:** Vite 7
 - **Lenguaje:** TypeScript
-- **UI Components:** shadcn/ui + Radix UI
-- **Styling:** Tailwind CSS
+- **UI Components:** shadcn/ui v4 + Radix UI
+- **Styling:** Tailwind CSS v4
 - **Routing:** React Router v6
 - **HTTP Client:** Axios
 - **Forms:** React Hook Form + Zod
-- **State Management:** Zustand (opcional)
+- **State Management:** Zustand
+- **Icons:** Lucide React
+- **Date Utils:** date-fns
 
-## 📖 Cómo Empezar
-
-1. Lee el [Plan de Implementación](docs/00-plan-implementacion.md) para entender la visión general
-2. Sigue el [Setup Inicial](docs/01-setup-inicial.md) para crear el proyecto
-3. Estudia la [Arquitectura](docs/02-arquitectura.md) antes de escribir código
-4. Implementa las [Features](docs/03-features.md) siguiendo el [Roadmap](docs/06-roadmap.md)
-
-## 🔗 Conexión con Backend
-
-El frontend consume la API REST del backend que corre en:
-- **Desarrollo:** http://localhost:8080/api/v1
-- **Producción:** (por configurar)
-
-Ver [Integración API](docs/04-integracion-api.md) para detalles completos.
-
-## 📝 Convenciones de Código
-
-- **Componentes:** PascalCase (`ClienteForm.tsx`)
-- **Hooks:** camelCase con prefijo "use" (`useClientes.ts`)
-- **Utilities:** camelCase (`formatCurrency.ts`)
-- **Tipos:** PascalCase con prefijo "I" para interfaces (`ICliente`)
-- **Constantes:** UPPER_SNAKE_CASE (`API_BASE_URL`)
-
-## 🎨 Diseño
-
-- **Tema:** Sistema de colores profesional (Zinc base)
-- **Tipografía:** Inter (sistema de fuentes de shadcn/ui)
-- **Espaciado:** Sistema de espaciado de Tailwind (4px base)
-- **Responsive:** Mobile-first design
-
-## 📂 Estructura del Proyecto (Planeada)
+## 📁 Estructura del Proyecto
 
 ```
 frontend/
 ├── src/
-│   ├── components/       # Componentes reutilizables
-│   ├── features/         # Features por módulo
-│   │   ├── clientes/
-│   │   └── cotizaciones/
-│   ├── lib/              # Utilidades y configuración
-│   ├── hooks/            # Custom hooks
-│   ├── pages/            # Páginas/vistas
-│   ├── types/            # Tipos TypeScript
-│   └── App.tsx
-├── docs/                 # Documentación
-└── public/
+│   ├── components/
+│   │   ├── ui/                    # shadcn components (auto-generados)
+│   │   └── shared/                # Componentes compartidos custom
+│   │       ├── Layout.tsx         ✅
+│   │       ├── Sidebar.tsx        ✅
+│   │       ├── Header.tsx         ✅
+│   │       ├── LoadingSpinner.tsx ✅
+│   │       ├── ErrorMessage.tsx   ✅
+│   │       └── EmptyState.tsx     ✅
+│   ├── features/
+│   │   ├── clientes/              ✅ COMPLETADO
+│   │   │   ├── components/
+│   │   │   │   ├── ClienteForm.tsx        ✅
+│   │   │   │   ├── ClientesList.tsx       ✅
+│   │   │   │   ├── ClienteCard.tsx        ✅
+│   │   │   │   └── index.ts               ✅
+│   │   │   ├── hooks/
+│   │   │   │   ├── useClientes.ts         ✅
+│   │   │   │   ├── useCliente.ts          ✅
+│   │   │   │   ├── useCreateCliente.ts    ✅
+│   │   │   │   ├── useUpdateCliente.ts    ✅
+│   │   │   │   ├── useClienteSearch.ts    ✅
+│   │   │   │   └── index.ts               ✅
+│   │   │   ├── types/
+│   │   │   │   └── schemas.ts             ✅
+│   │   │   ├── api/
+│   │   │   │   └── clientes.api.ts        ✅
+│   │   │   └── pages/
+│   │   │       ├── ClientesPage.tsx       ✅
+│   │   │       ├── ClienteDetailPage.tsx  ✅
+│   │   │       ├── ClienteFormPage.tsx    ✅
+│   │   │       └── index.ts               ✅
+│   │   ├── cotizaciones/          ✅ COMPLETADO
+│   │   │   ├── components/
+│   │   │   │   ├── CotizacionWizard/
+│   │   │   │   │   ├── index.tsx          ✅
+│   │   │   │   │   ├── Step1Cliente.tsx   ✅
+│   │   │   │   │   ├── Step2Dimensiones.tsx ✅
+│   │   │   │   │   ├── Step3Materiales.tsx ✅
+│   │   │   │   │   └── Step4Resumen.tsx   ✅
+│   │   │   │   ├── CotizacionesList.tsx   ✅
+│   │   │   │   ├── CotizacionDetail.tsx   ✅
+│   │   │   │   ├── CostosSummary.tsx      ✅
+│   │   │   │   ├── MaterialSelector.tsx   ✅
+│   │   │   │   └── index.ts               ✅
+│   │   │   ├── hooks/
+│   │   │   │   ├── useCotizaciones.ts     ✅
+│   │   │   │   ├── useCotizacion.ts       ✅
+│   │   │   │   ├── useCreateCotizacion.ts ✅
+│   │   │   │   ├── usePrecios.ts          ✅
+│   │   │   │   ├── useCotizacionFilters.ts ✅
+│   │   │   │   └── index.ts               ✅
+│   │   │   ├── types/
+│   │   │   │   └── schemas.ts             ✅
+│   │   │   ├── api/
+│   │   │   │   ├── cotizaciones.api.ts    ✅
+│   │   │   │   └── precios.api.ts         ✅
+│   │   │   └── pages/
+│   │   │       ├── CotizacionesPage.tsx   ✅
+│   │   │       ├── NuevaCotizacionPage.tsx ✅
+│   │   │       ├── CotizacionDetailPage.tsx ✅
+│   │   │       └── index.ts               ✅
+│   │   └── precios/               (estructura creada)
+│   ├── lib/
+│   │   ├── api/
+│   │   │   └── client.ts          ✅ Axios con interceptors
+│   │   ├── utils/
+│   │   │   ├── utils.ts           ✅ cn() de shadcn
+│   │   │   └── format.ts          ✅ formatCurrency, formatDate
+│   │   └── constants/
+│   │       └── index.ts           ✅ Constantes globales
+│   ├── hooks/
+│   │   └── useDebounce.ts         ✅
+│   ├── types/
+│   │   └── index.ts               ✅ Tipos completos
+│   ├── pages/
+│   │   ├── HomePage.tsx           ✅
+│   │   └── NotFoundPage.tsx       ✅
+│   ├── App.tsx                    ✅ Routing completo
+│   ├── main.tsx
+│   └── index.css                  (con tema personalizado)
+├── docs/                          # Documentación completa
+│   ├── 00-plan-implementacion.md
+│   ├── 01-setup-inicial.md
+│   ├── 02-arquitectura.md
+│   ├── 03-features-y-componentes.md
+│   └── 06-roadmap.md
+├── .env.example                   ✅
+├── .env.local                     ✅
+├── components.json                ✅ Config shadcn
+├── tailwind.config.js             ✅
+├── postcss.config.js              ✅
+├── tsconfig.json                  ✅
+├── vite.config.ts                 ✅
+└── package.json                   ✅
 ```
 
-## 🚦 Próximos Pasos
+## 🚀 Comandos Disponibles
 
-1. ✅ Documentación completa creada
-2. ⏳ Ejecutar setup inicial (docs/01-setup-inicial.md)
-3. ⏳ Implementar arquitectura base
-4. ⏳ Crear componentes compartidos
-5. ⏳ Implementar módulo de clientes
-6. ⏳ Implementar módulo de cotizaciones
+```bash
+# Desarrollo con hot reload
+npm run dev
+
+# Build para producción
+npm run build
+
+# Preview del build
+npm run preview
+
+# Type checking
+npm run type-check
+```
+
+## 🔗 Conexión con Backend
+
+El frontend consume la API REST del backend:
+- **Desarrollo:** http://localhost:8080/api/v1
+- **Configuración:** Variable `VITE_API_URL` en `.env.local`
+
+## 🎨 Tema Personalizado
+
+Aplicado desde tweakcn.com con:
+- **Fuentes:** Montserrat (sans), Source Serif 4 (serif), JetBrains Mono (mono)
+- **Colores:** Paleta profesional con primary en teal/cyan
+- **Radius:** 0.375rem (6px)
+- **Dark mode:** Configurado pero no activado
+
+## 📝 Próximos Pasos para Retomar
+
+1. **FASE 4 - Módulo Precios:**
+   - Página de solo lectura con Tabs por categoría
+   - Componentes de tabla por tipo de precio
+
+3. **Referencia de Documentación:**
+   - Plan general: `docs/00-plan-implementacion.md`
+   - Arquitectura: `docs/02-arquitectura.md`
+   - Features: `docs/03-features-y-componentes.md`
+   - Roadmap completo: `docs/06-roadmap.md`
+   - Estado actual: `ESTADO-ACTUAL.md`
+
+## 💡 Notas Importantes
+
+- **Tailwind v4:** Se usa `@tailwindcss/postcss` en lugar de `tailwindcss` como plugin
+- **Tema personalizado:** Ya aplicado, no reinicializar shadcn
+- **Arquitectura:** Feature-based, cada módulo es independiente
+- **Path alias:** Usar `@/` para imports desde `src/`
+- **API Client:** Ya configurado en `lib/api/client.ts` con interceptors
+- **Tipos:** Todos definidos en `types/index.ts`
 
 ## 📄 Licencia
 
