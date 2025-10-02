@@ -47,10 +47,12 @@ func (s *Server) setupRoutes() {
 
 	// Inicializar services
 	precioService := services.NewPrecioService(precioRepo)
+	clienteService := services.NewClienteService(clienteRepo)
 	cotizacionService := services.NewCotizacionService(cotizacionRepo, precioRepo, clienteRepo)
 
 	// Inicializar handlers
 	precioHandler := handlers.NewPrecioHandler(precioService)
+	clienteHandler := handlers.NewClienteHandler(clienteService)
 	cotizacionHandler := handlers.NewCotizacionHandler(cotizacionService)
 
 	// API v1 routes
@@ -61,8 +63,15 @@ func (s *Server) setupRoutes() {
 		r.Get("/precios/pulidos", precioHandler.GetPulidos)
 		r.Get("/precios/sellos", precioHandler.GetSellos)
 
+		// Rutas de clientes
+		r.Post("/clientes", clienteHandler.Create)
+		r.Get("/clientes", clienteHandler.List)
+		r.Get("/clientes/{id}", clienteHandler.GetByID)
+		r.Put("/clientes/{id}", clienteHandler.Update)
+
 		// Rutas de cotizaciones
 		r.Post("/cotizaciones", cotizacionHandler.Create)
+		r.Get("/cotizaciones", cotizacionHandler.List)
 		r.Get("/cotizaciones/{id}", cotizacionHandler.GetByID)
 	})
 }
