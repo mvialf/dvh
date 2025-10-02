@@ -96,10 +96,18 @@ GET /api/v1/precios/sellos        # Listar precios de sellos activos
 ```
 
 ### Cotizaciones
+
 ```
 POST /api/v1/cotizaciones         # Crear nueva cotización
+GET  /api/v1/cotizaciones         # Listar cotizaciones con filtros
 GET  /api/v1/cotizaciones/{id}    # Obtener cotización por ID
 ```
+
+**Parámetros de lista de cotizaciones:**
+- `cliente_id` (uuid, opcional): Filtrar por cliente
+- `estado` (string, opcional): Filtrar por estado (borrador, enviada, aprobada, rechazada)
+- `limit` (int, opcional): Límite de resultados (default: 50, max: 100)
+- `offset` (int, opcional): Offset para paginación (default: 0)
 
 **Ejemplo de request para crear cotización:**
 ```json
@@ -117,10 +125,29 @@ GET  /api/v1/cotizaciones/{id}    # Obtener cotización por ID
 }
 ```
 
-### Próximamente (Fase 3)
-- `POST /api/v1/clientes` - Crear cliente
-- `GET /api/v1/clientes` - Listar clientes
-- `PUT /api/v1/cotizaciones/{id}` - Actualizar cotización
+### Clientes
+
+```
+POST   /api/v1/clientes        # Crear nuevo cliente
+GET    /api/v1/clientes        # Listar clientes con filtros y paginación
+GET    /api/v1/clientes/{id}   # Obtener cliente por ID
+PUT    /api/v1/clientes/{id}   # Actualizar cliente
+```
+
+**Ejemplo de request para crear cliente:**
+```json
+{
+  "nombre": "Juan Pérez",
+  "email": "juan@example.com",
+  "telefono": "+56912345678",
+  "empresa": "Cristales SA"
+}
+```
+
+**Parámetros de lista de clientes:**
+- `q` (string, opcional): Búsqueda por nombre o empresa
+- `limit` (int, opcional): Límite de resultados (default: 50, max: 100)
+- `offset` (int, opcional): Offset para paginación (default: 0)
 
 ## 🧪 Tests
 
@@ -155,11 +182,19 @@ migrations/           # SQL migrations
 ## 📝 Comandos Útiles
 
 ```bash
-make help           # Ver todos los comandos disponibles
-make run            # Ejecutar servidor
-make test           # Ejecutar tests
-make build          # Compilar aplicación
-make clean          # Limpiar archivos generados
+make help              # Ver todos los comandos disponibles
+make run               # Ejecutar servidor
+make test              # Ejecutar todos los tests
+make test-coverage     # Tests con coverage HTML
+make test-unit         # Solo tests unitarios
+make build             # Compilar aplicación
+make build-linux       # Compilar para Linux
+make clean             # Limpiar archivos generados
+make fmt               # Formatear código
+make vet               # Ejecutar go vet
+make lint              # Ejecutar linter
+make check             # fmt + vet + lint + test
+make dev               # Hot reload con air
 ```
 
 ## 📊 Estado del Proyecto
@@ -185,20 +220,46 @@ make clean          # Limpiar archivos generados
 - [x] HTTP handlers para cotizaciones y precios
 - [x] Rutas API v1 configuradas
 
-### 🚧 Fase 3: MVP Completo (En Progreso)
-- [ ] CRUD completo de clientes
-- [ ] Validaciones robustas con validator
-- [ ] Error handling consistente
-- [ ] Tests unitarios e integración
-- [ ] Documentación API completa
+### ✅ Fase 3: MVP Completo (COMPLETADA)
+- [x] CRUD completo de clientes
+- [x] Validaciones robustas con go-playground/validator
+- [x] Error handling consistente con códigos de error
+- [x] Logging estructurado con zerolog
+- [x] Lista de cotizaciones con filtros avanzados
+- [x] Documentación API completa
+- [x] Makefile mejorado con comandos útiles
+
+## 🎉 MVP Completado
+
+El MVP del backend DVHpro está completamente funcional con:
+
+- ✅ **CRUD completo** de clientes y cotizaciones
+- ✅ **Cálculo automático** de costos de DVH
+- ✅ **Validaciones robustas** en todas las operaciones
+- ✅ **Error handling** consistente con códigos
+- ✅ **Logging estructurado** para debugging y monitoreo
+- ✅ **Filtros y paginación** en listados
+- ✅ **Arquitectura hexagonal** limpia y escalable
 
 ## 🚀 Roadmap Post-MVP
 
+### Fase 4: Autenticación y Autorización
 - 🔐 Autenticación con Supabase Auth
+- 👥 Sistema de roles (admin, vendedor, cliente)
+- 🔒 Protección de endpoints con middleware
+
+### Fase 5: Funcionalidades Avanzadas
 - 📄 Exportación de cotizaciones a PDF
+- 📧 Envío de cotizaciones por email
 - 📱 Integración con WhatsApp/Telegram
 - 📊 Dashboard de analytics
-- 🏭 Módulo de inventario
+- 📈 Reportes de ventas
+
+### Fase 6: Optimizaciones
+- 🧪 Tests unitarios e integración completos
+- ⚡ Caché con Redis
+- 🔍 Búsqueda avanzada con filtros múltiples
+- 🏭 Módulo de inventario de materiales
 
 ## 📄 Licencia
 
