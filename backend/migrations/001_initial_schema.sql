@@ -12,8 +12,8 @@ CREATE TABLE IF NOT EXISTS clientes (
     updated_at TIMESTAMP WITH TIME ZONE DEFAULT NOW()
 );
 
-CREATE INDEX idx_clientes_nombre ON clientes(nombre);
-CREATE INDEX idx_clientes_empresa ON clientes(empresa);
+CREATE INDEX IF NOT EXISTS idx_clientes_nombre ON clientes(nombre);
+CREATE INDEX IF NOT EXISTS idx_clientes_empresa ON clientes(empresa);
 
 -- Tabla de precios de vidrios
 CREATE TABLE IF NOT EXISTS precios_vidrios (
@@ -27,7 +27,7 @@ CREATE TABLE IF NOT EXISTS precios_vidrios (
     UNIQUE(tipo_vidrio, grosor_mm)
 );
 
-CREATE INDEX idx_precios_vidrios_activo ON precios_vidrios(activo);
+CREATE INDEX IF NOT EXISTS idx_precios_vidrios_activo ON precios_vidrios(activo);
 
 -- Tabla de precios de separadores
 CREATE TABLE IF NOT EXISTS precios_separadores (
@@ -41,7 +41,7 @@ CREATE TABLE IF NOT EXISTS precios_separadores (
     UNIQUE(espesor_mm, color)
 );
 
-CREATE INDEX idx_precios_separadores_activo ON precios_separadores(activo);
+CREATE INDEX IF NOT EXISTS idx_precios_separadores_activo ON precios_separadores(activo);
 
 -- Tabla de precios de pulidos
 CREATE TABLE IF NOT EXISTS precios_pulidos (
@@ -54,7 +54,7 @@ CREATE TABLE IF NOT EXISTS precios_pulidos (
     UNIQUE(tipo_pulido)
 );
 
-CREATE INDEX idx_precios_pulidos_activo ON precios_pulidos(activo);
+CREATE INDEX IF NOT EXISTS idx_precios_pulidos_activo ON precios_pulidos(activo);
 
 -- Tabla de precios de sellos
 CREATE TABLE IF NOT EXISTS precios_sellos (
@@ -68,7 +68,7 @@ CREATE TABLE IF NOT EXISTS precios_sellos (
     UNIQUE(tipo_sello, subtipo)
 );
 
-CREATE INDEX idx_precios_sellos_activo ON precios_sellos(activo);
+CREATE INDEX IF NOT EXISTS idx_precios_sellos_activo ON precios_sellos(activo);
 
 -- Tabla de cotizaciones
 CREATE TABLE IF NOT EXISTS cotizaciones (
@@ -108,9 +108,9 @@ CREATE TABLE IF NOT EXISTS cotizaciones (
     updated_at TIMESTAMP WITH TIME ZONE DEFAULT NOW()
 );
 
-CREATE INDEX idx_cotizaciones_cliente_id ON cotizaciones(cliente_id);
-CREATE INDEX idx_cotizaciones_estado ON cotizaciones(estado);
-CREATE INDEX idx_cotizaciones_created_at ON cotizaciones(created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_cotizaciones_cliente_id ON cotizaciones(cliente_id);
+CREATE INDEX IF NOT EXISTS idx_cotizaciones_estado ON cotizaciones(estado);
+CREATE INDEX IF NOT EXISTS idx_cotizaciones_created_at ON cotizaciones(created_at DESC);
 
 -- Trigger para actualizar updated_at
 CREATE OR REPLACE FUNCTION update_updated_at_column()

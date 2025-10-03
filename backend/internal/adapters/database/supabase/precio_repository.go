@@ -33,7 +33,8 @@ func (r *SupabasePrecioRepository) GetVidrios(ctx context.Context) ([]*entities.
 	}
 	defer rows.Close()
 
-	var vidrios []*entities.PrecioVidrio
+	// Inicializar como slice vacío en lugar de nil para que JSON devuelva [] en lugar de null
+	vidrios := make([]*entities.PrecioVidrio, 0)
 	for rows.Next() {
 		var v entities.PrecioVidrio
 		if err := rows.Scan(
@@ -82,7 +83,8 @@ func (r *SupabasePrecioRepository) GetSeparadores(ctx context.Context) ([]*entit
 	}
 	defer rows.Close()
 
-	var separadores []*entities.PrecioSeparador
+	// Inicializar como slice vacío en lugar de nil para que JSON devuelva [] en lugar de null
+	separadores := make([]*entities.PrecioSeparador, 0)
 	for rows.Next() {
 		var s entities.PrecioSeparador
 		if err := rows.Scan(
@@ -131,7 +133,8 @@ func (r *SupabasePrecioRepository) GetPulidos(ctx context.Context) ([]*entities.
 	}
 	defer rows.Close()
 
-	var pulidos []*entities.PrecioPulido
+	// Inicializar como slice vacío en lugar de nil para que JSON devuelva [] en lugar de null
+	pulidos := make([]*entities.PrecioPulido, 0)
 	for rows.Next() {
 		var p entities.PrecioPulido
 		if err := rows.Scan(
@@ -180,7 +183,8 @@ func (r *SupabasePrecioRepository) GetSellos(ctx context.Context) ([]*entities.P
 	}
 	defer rows.Close()
 
-	var sellos []*entities.PrecioSello
+	// Inicializar como slice vacío en lugar de nil para que JSON devuelva [] en lugar de null
+	sellos := make([]*entities.PrecioSello, 0)
 	for rows.Next() {
 		var s entities.PrecioSello
 		if err := rows.Scan(

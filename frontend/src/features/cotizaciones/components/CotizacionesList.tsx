@@ -34,7 +34,8 @@ function getEstadoBadgeVariant(estado: ICotizacion['estado']) {
 export function CotizacionesList({ cotizaciones }: CotizacionesListProps) {
   const navigate = useNavigate();
 
-  if (cotizaciones.length === 0) {
+  // Validación defensiva
+  if (!Array.isArray(cotizaciones) || cotizaciones.length === 0) {
     return (
       <EmptyState
         title="No hay cotizaciones"

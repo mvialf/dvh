@@ -215,7 +215,8 @@ func (r *SupabaseCotizacionRepository) List(ctx context.Context, filters reposit
 	}
 	defer rows.Close()
 
-	var cotizaciones []*entities.Cotizacion
+	// Inicializar como slice vacío en lugar de nil para que JSON devuelva [] en lugar de null
+	cotizaciones := make([]*entities.Cotizacion, 0)
 	for rows.Next() {
 		var (
 			c                entities.Cotizacion

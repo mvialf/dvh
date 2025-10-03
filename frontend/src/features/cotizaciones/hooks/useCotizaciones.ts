@@ -13,9 +13,11 @@ export function useCotizaciones(filters?: CotizacionFilters) {
       setLoading(true);
       setError(null);
       const cotizaciones = await cotizacionesApi.getAll(filters);
-      setData(cotizaciones);
+      // Validación defensiva: asegurar que siempre sea un array
+      setData(Array.isArray(cotizaciones) ? cotizaciones : []);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Error al cargar cotizaciones');
+      setData([]); // Mantener array vacío en caso de error
       console.error('Error fetching cotizaciones:', err);
     } finally {
       setLoading(false);

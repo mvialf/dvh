@@ -2,6 +2,13 @@ import { apiClient } from '@/lib/api/client';
 import type { ICotizacion } from '@/types';
 import type { CotizacionFilters, CotizacionFormData } from '../types/schemas';
 
+interface CotizacionesResponse {
+  data: ICotizacion[];
+  total: number;
+  limit: number;
+  offset: number;
+}
+
 export const cotizacionesApi = {
   /**
    * Obtener lista de cotizaciones con filtros opcionales
@@ -14,10 +21,10 @@ export const cotizacionesApi = {
     if (filters?.limit) params.append('limit', filters.limit.toString());
     if (filters?.offset) params.append('offset', filters.offset.toString());
 
-    const { data } = await apiClient.get<ICotizacion[]>(
+    const { data } = await apiClient.get<CotizacionesResponse>(
       `/cotizaciones?${params.toString()}`
     );
-    return data;
+    return data.data;
   },
 
   /**

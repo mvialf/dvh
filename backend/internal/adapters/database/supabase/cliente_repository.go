@@ -112,7 +112,8 @@ func (r *SupabaseClienteRepository) List(ctx context.Context, filters repositori
 	}
 	defer rows.Close()
 
-	var clientes []*entities.Cliente
+	// Inicializar como slice vacío en lugar de nil para que JSON devuelva [] en lugar de null
+	clientes := make([]*entities.Cliente, 0)
 	for rows.Next() {
 		var c entities.Cliente
 		if err := rows.Scan(
