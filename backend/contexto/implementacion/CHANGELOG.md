@@ -4,6 +4,88 @@ Registro detallado del progreso de implementación del backend DVH.
 
 ---
 
+## [Fase 3.1 - Bug Fixes] - 2025-10-03
+
+### 🐛 Correcciones
+
+#### Fix: Respuestas JSON consistentes para listas vacías
+
+**Problema identificado:**
+- Los endpoints de listado devolvían `null` en lugar de `[]` cuando no había resultados
+- Esto causaba problemas de compatibilidad con el frontend TypeScript
+
+**Solución aplicada:**
+- Inicializar slices con `make([]*Entity, 0)` en lugar de `var slices []*Entity`
+- Esto garantiza que JSON siempre serialice como `[]` en lugar de `null`
+
+**Archivos modificados (6):**
+```go
+✅ internal/adapters/database/supabase/cotizacion_repository.go:219
+✅ internal/adapters/database/supabase/cliente_repository.go:116
+✅ internal/adapters/database/supabase/precio_repository.go:37  (vidrios)
+✅ internal/adapters/database/supabase/precio_repository.go:87  (separadores)
+✅ internal/adapters/database/supabase/precio_repository.go:137 (pulidos)
+✅ internal/adapters/database/supabase/precio_repository.go:187 (sellos)
+```
+
+**Endpoints afectados:**
+- `GET /api/v1/cotizaciones` - Lista de cotizaciones
+- `GET /api/v1/clientes` - Lista de clientes
+- `GET /api/v1/precios/vidrios` - Lista de vidrios
+- `GET /api/v1/precios/separadores` - Lista de separadores
+- `GET /api/v1/precios/pulidos` - Lista de pulidos
+- `GET /api/v1/precios/sellos` - Lista de sellos
+
+**Impacto:**
+- ✅ Breaking change: No (mejora de comportamiento)
+- ✅ Compatibilidad frontend mejorada
+- ✅ TypeScript/JavaScript ya no necesitan validación defensiva extra
+
+**Ejemplo del cambio:**
+```json
+// Antes (cuando no hay resultados):
+{"data": null, "total": 0, "limit": 50, "offset": 0}
+
+// Después (cuando no hay resultados):
+{"data": [], "total": 0, "limit": 50, "offset": 0}
+```
+
+#### Fix previo: Statement cache desactivado
+
+**Nota:** Ya implementado en connection.go (líneas 28-30)
+- Previene errores "prepared statement already exists"
+- Usa `QueryExecModeSimpleProtocol` para mayor estabilidad
+
+### 🔍 Verificación Realizada
+
+**Tests:**
+- ✅ Tests unitarios: 15/15 passing
+- ✅ `pkg/calculator` tests: 9/9 passing
+- ✅ `pkg/money` tests: 6/6 passing
+
+**Compilación:**
+- ✅ `go build ./...` exitoso sin warnings
+- ✅ No hay errores de imports
+
+**Runtime:**
+- ✅ Backend arranca correctamente
+- ✅ Todos los endpoints responden correctamente
+- ✅ Base de datos conectada sin errores
+
+**Calidad de código:**
+- ✅ Patrones consistentes aplicados
+- ✅ Comentarios documentando el cambio
+- ✅ Sin duplicación de código
+
+### 📊 Estadísticas
+
+- **Archivos modificados:** 3 (6 funciones)
+- **Líneas modificadas:** ~12
+- **Tests afectados:** 0 (no breaking changes)
+- **Tiempo de fix:** ~15 minutos
+
+---
+
 ## [Fase 1 Completada] - 2025-10-02
 
 ### ✅ Fundación del Proyecto

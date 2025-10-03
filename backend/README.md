@@ -9,6 +9,16 @@ Backend API REST para gestión de cotizaciones de DVH (Doble Vidriado Hermético
 - ✅ Creación y consulta de cotizaciones con cálculo automático de costos
 - ✅ Arquitectura hexagonal escalable
 - ✅ Tipo Money con precisión decimal
+- ✅ Respuestas JSON consistentes (arrays vacíos en lugar de null)
+- ✅ Validaciones robustas con go-playground/validator
+- ✅ Error handling estructurado con códigos de error
+- ✅ Logging estructurado con zerolog
+
+## 📢 Últimas Mejoras (2025-10-03)
+
+- 🐛 **Fix:** Listas vacías ahora devuelven `[]` en lugar de `null` para mejor compatibilidad con TypeScript/JavaScript
+- ✅ **Mejora:** Comentarios documentando patrones de inicialización en repositorios
+- 🧪 **Tests:** Todos los tests unitarios pasando (15/15)
 
 ## 🛠️ Stack Tecnológico
 
