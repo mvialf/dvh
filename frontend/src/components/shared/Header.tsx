@@ -1,11 +1,8 @@
 export function Header() {
   return (
-    <header className="h-16 bg-white border-b px-6 flex items-center justify-between">
+    <header className="sticky top-0 z-10 flex h-16 shrink-0 items-center border-b bg-background px-6">
       <div className="text-sm text-muted-foreground">
         Sistema de Gestión de Cotizaciones DVH
-      </div>
-      <div className="flex items-center gap-4">
-        {/* Futuro: User menu, notifications */}
       </div>
     </header>
   );
