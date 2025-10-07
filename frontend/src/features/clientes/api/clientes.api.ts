@@ -3,6 +3,14 @@ import type { ICliente } from '@/types';
 import type { ClienteFormData, ClienteFilters } from '../types/schemas';
 
 /**
+ * Respuesta del backend para listado de clientes
+ */
+interface ListClientesResponse {
+  data: ICliente[];
+  total: number;
+}
+
+/**
  * API client para el módulo de Clientes
  */
 export const clientesApi = {
@@ -25,8 +33,10 @@ export const clientesApi = {
     const queryString = params.toString();
     const url = queryString ? `/clientes?${queryString}` : '/clientes';
 
-    const { data } = await apiClient.get<ICliente[]>(url);
-    return data;
+    const response = await apiClient.get<ListClientesResponse>(url);
+    // El backend retorna { data: [...], total: 10 }
+    // Extraemos solo el array de clientes
+    return response.data.data;
   },
 
   /**

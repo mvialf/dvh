@@ -1,4 +1,4 @@
-package config
+claudepackage config
 
 import (
 	"fmt"
